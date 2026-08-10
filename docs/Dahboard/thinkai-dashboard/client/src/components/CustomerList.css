@@ -1,0 +1,17 @@
+.customerList{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.customerList h2{
+    padding:20px;
+    border-bottom:1px solid #3b4a54;
+    color:white;
+}
+
+.customers{
+    flex:1;
+    overflow-y:auto;
+    padding:10px;
+}

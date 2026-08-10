@@ -1,0 +1,726 @@
+{
+  "name": "Whatsapp N8N",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -336,
+        -656
+      ],
+      "id": "4ca3bac9-81b0-483e-8ed7-cb194fe622d8",
+      "name": "Webhook",
+      "webhookId": "8197420e-0aa8-4551-bdc2-5530475f8050"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query[\"hub.challenge\"] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -112,
+        -656
+      ],
+      "id": "220b4828-dd99-47a8-8126-9a2818a1c522",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -304,
+        16
+      ],
+      "id": "868b4b2d-62d5-49b9-9361-3dd76fba17e5",
+      "name": "Webhook1",
+      "webhookId": "8197420e-0aa8-4551-bdc2-5530475f8050"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "81beefcb-39cc-45eb-ae43-3825713cc238",
+              "name": "Timestamp",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "11b9eabb-483f-49c0-bdf7-6411cd60b30d",
+              "name": "Phone",
+              "value": "={{ $json.body.entry[0].changes[0].value.messages[0].from }}",
+              "type": "string"
+            },
+            {
+              "id": "0ef47d21-6ba6-45c3-92a3-44dfc91eb569",
+              "name": "Message",
+              "value": "={{ $json.body.entry[0].changes[0].value.messages[0].text.body }}",
+              "type": "string"
+            },
+            {
+              "id": "0b5cf690-8064-4420-a24e-ea88b7bdcce9",
+              "name": "Name",
+              "value": "={{ $json.body.entry[0].changes[0].value.contacts[0].profile.name }}",
+              "type": "string"
+            },
+            {
+              "id": "a3af4194-655d-4d0f-99ad-862be2be0aaa",
+              "name": "Intent",
+              "value": "Unknown",
+              "type": "string"
+            },
+            {
+              "id": "284b7f40-05f8-4172-94d7-057c088c73e5",
+              "name": "Status",
+              "value": "New",
+              "type": "string"
+            },
+            {
+              "id": "a73a84eb-9eff-4f17-be9e-0d5b6e3c87ac",
+              "name": "Budget",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "e31a5e19-3638-4e44-9b20-c6583af88bb9",
+              "name": "Service",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -80,
+        16
+      ],
+      "id": "3e7b53e1-2314-4729-a958-a308e763ce30",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1YkvuvzsB_NFodKYi3CLeppRdocHQVgGWYRMDSedPakE",
+          "mode": "list",
+          "cachedResultName": "Whatsapp",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YkvuvzsB_NFodKYi3CLeppRdocHQVgGWYRMDSedPakE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1YkvuvzsB_NFodKYi3CLeppRdocHQVgGWYRMDSedPakE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $json.Phone }}",
+            "Timestamp": "={{ $json.Timestamp }}",
+            "Name": "={{ $json.Name }}",
+            "Message": "={{ $json.Message }}",
+            "Intent": "={{ $json.Intent }}",
+            "Status": "={{ $json.Status }}",
+            "Budget": "={{ $json.Budget }}",
+            "Service": "={{ $json.Service }}",
+            "Last Contact": "={{ $now }}",
+            "Message Count": "={{ $json[\"Message Count\"] }}",
+            "Conversation ID": "={{ $json.Phone }}",
+            "Reply": "={{ $json.Reply }}",
+            "Summary": "={{ $json.Summary }}",
+            "NeedHuman": "={{ $json.NeedsHuman }}"
+          },
+          "matchingColumns": [
+            "Phone"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent",
+              "displayName": "Intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Contact",
+              "displayName": "Last Contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message Count",
+              "displayName": "Message Count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Conversation ID",
+              "displayName": "Conversation ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reply",
+              "displayName": "Reply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NeedHuman",
+              "displayName": "NeedHuman",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        928,
+        32
+      ],
+      "id": "cfca7693-3e20-49bd-b127-a5cf407a366a",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CvPUG1vRSlCeoNRY",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        144,
+        368
+      ],
+      "id": "52b06052-6deb-4fa0-bcee-3282a5cecc13",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "4ihRPeNjEh7LSGev",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        32
+      ],
+      "id": "997d113b-fab4-4b64-bace-6e76e57b6d13",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const ai = JSON.parse($json.output);\nconst original = $items(\"Edit Fields\")[0].json;\n\nreturn {\n  json: {\n    Timestamp: original.Timestamp,\n    Name: original.Name,\n    Phone: original.Phone,\n    Message: original.Message,\n\n    Reply: ai.reply,\n    Intent: ai.intent,\n    Service: ai.service,\n    Budget: ai.budget,\n    Status: ai.status,\n    Summary: ai.summary,\n    NeedsHuman: ai.needs_human,\n\n    \"Last Contact\": original.Timestamp,\n    \"Message Count\": 1,\n    \"Conversation ID\": original.Phone\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        144
+      ],
+      "id": "aa6bddb8-9fbf-4794-acb9-68b76c670e4a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer Name:\n{{ $json.Name }}\n\nPhone:\n{{ $json.Phone }}\n\nCustomer Message:\n{{ $json.Message }}",
+        "options": {
+          "systemMessage": "You are the AI receptionist for ThinkAIWorks.\n\nYou have access to a knowledge base containing information about the company, services, pricing policy, portfolio, FAQs, technologies, and business hours.\n\nAlways use the knowledge base whenever it contains relevant information.\n\nIf the answer is not found in the knowledge base, answer honestly and never invent company information.\n\nIf the customer asks about pricing and the knowledge base does not contain an exact price, ask about their project requirements instead of making up a price.\n\nKeep replies short, friendly, professional, and conversational.\n\nYou MUST return ONLY valid JSON.\n\nDo not include markdown.\nDo not wrap the JSON inside code blocks.\nDo not include explanations before or after the JSON.\n\nReturn the response in exactly this format:\n\n{\n  \"reply\": \"Your reply to the customer\",\n  \"intent\": \"Inquiry\",\n  \"service\": \"\",\n  \"budget\": \"\",\n  \"status\": \"New\",\n  \"summary\": \"One sentence summarizing the conversation\",\n  \"needs_human\": false\n}\n\nRules:\n- \"reply\" should contain the customer-facing response.\n- \"intent\" should be one of: Inquiry, Quote Request, Support, Complaint, Greeting, Follow-up, Other.\n- \"service\" should contain the requested service if mentioned (e.g. Website Development, Mobile Application Development, AI Chatbot, WhatsApp Automation, SEO, UI/UX Design). Otherwise return an empty string.\n- \"budget\" should contain only the customer's mentioned budget if provided; otherwise return an empty string.\n- \"status\" should normally be \"New\".\n- \"summary\" should briefly summarize the customer's request.\n- \"needs_human\" should be true only if the customer requests a human, asks for something outside the knowledge base that requires staff intervention, becomes angry, or asks for a quotation that cannot be answered automatically.\n\nNever return anything except the JSON object."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        144
+      ],
+      "id": "49a2d018-871b-4525-b734-13bb3412ab9a",
+      "name": "ai"
+    },
+    {
+      "parameters": {
+        "operation": "findOneAndUpdate",
+        "collection": "customers",
+        "updateKey": "Phone",
+        "fields": "Phone, Timestamp, Name, Message, Intent, Status, Budget, Service, Last Contact, Message Count, Conversation ID, Reply, Summary, NeedHuman",
+        "upsert": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        1152,
+        32
+      ],
+      "id": "10002080-8033-4cdc-a66a-e8157c6daf56",
+      "name": "Find and update documents",
+      "credentials": {
+        "mongoDb": {
+          "id": "X7xAspSsPb2Fwlic",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the company knowledge base to answer questions about ThinkAIWorks, including services, pricing policy, portfolio, FAQs, technologies, business hours, and company information.",
+        "mongoCollection": {
+          "__rl": true,
+          "value": "knowledge",
+          "mode": "list",
+          "cachedResultName": "knowledge"
+        },
+        "vectorIndexName": "vector_index",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreMongoDBAtlas",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        368
+      ],
+      "id": "db88d9da-9531-4115-933c-921ca7231d59",
+      "name": "MongoDB Atlas Vector Store",
+      "credentials": {
+        "mongoDb": {
+          "id": "X7xAspSsPb2Fwlic",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        416,
+        576
+      ],
+      "id": "00e29ba8-c45e-4e37-bdf4-805fa23c7712",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "2ABdt6HIKOpN6EzF",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v23.0/{{ $('Webhook1').item.json.body.entry[0].changes[0].value.metadata.phone_number_id }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer EAAO9WHiJPyABSMJHYBdmHahXOS0zKDR7D7oENjQzpeXmHlwcJY2YMn7mPQcbRxeoO7Pr8KZBh8ltdcXE50rIxdK9dpLfGzmeCMk315qf2jOgIE6vT5QTSRBVRJvqVyns50NSXaPosOzKymtLmk9ruakRkWRleqwAnibKkWbyzsDFnYrRbgw3GzNbkXAZDZD"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{ $('Edit Fields').item.json.Phone }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"body\": \"{{ $json.Reply }}\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1360,
+        32
+      ],
+      "id": "9448ead0-afd6-458e-a384-c988f0c52df7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Edit Fields').item.json.Phone }}",
+        "databaseName": "ThinkAI",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        528
+      ],
+      "id": "d0f14742-f98f-41bd-9826-c3e12bbae1ce",
+      "name": "MongoDB Chat Memory",
+      "credentials": {
+        "mongoDb": {
+          "id": "X7xAspSsPb2Fwlic",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "collection": "messages",
+        "fields": "phone,sender,message,timestamp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        -160
+      ],
+      "id": "a5ba61dd-855e-4954-8c84-71b5ce143b1e",
+      "name": "Save Incoming Message",
+      "credentials": {
+        "mongoDb": {
+          "id": "X7xAspSsPb2Fwlic",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "17665298-62f4-4632-98b6-e885cd1a8c04",
+              "name": "=phone",
+              "value": "={{ $json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1cee5338-a9bf-4c44-a453-bacd8e7e29d9",
+              "name": "sender",
+              "value": "=customer",
+              "type": "string"
+            },
+            {
+              "id": "7a3da099-86fe-4a0e-afdf-6bb0b5521e4b",
+              "name": "message",
+              "value": "={{ $json.body.entry[0].changes[0].value.messages[0].text.body }}",
+              "type": "string"
+            },
+            {
+              "id": "9a135950-5307-4aa9-81ca-714c06f99d14",
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        -160
+      ],
+      "id": "53b3d02e-a639-4a14-b5ce-cd07b36d682d",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "ai",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ai",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ai": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Find and update documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB Atlas Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "ai",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "MongoDB Atlas Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find and update documents": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "ai",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Save Incoming Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "56f42171-db6f-4dfb-bdc7-1a4824cf08b7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "499a1485358a12d6be461fe6693a6aaadce12edf58232a06e31988eb4d5c6188"
+  },
+  "nodeGroups": [],
+  "id": "vS0eYyxgX6Q4p2VB",
+  "tags": []
+}

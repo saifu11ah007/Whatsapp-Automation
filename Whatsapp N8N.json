@@ -445,7 +445,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer EAAO9WHiJPyABSMJHYBdmHahXOS0zKDR7D7oENjQzpeXmHlwcJY2YMn7mPQcbRxeoO7Pr8KZBh8ltdcXE50rIxdK9dpLfGzmeCMk315qf2jOgIE6vT5QTSRBVRJvqVyns50NSXaPosOzKymtLmk9ruakRkWRleqwAnibKkWbyzsDFnYrRbgw3GzNbkXAZDZD"
+              "value": "Bearer secret_key"
             },
             {
               "name": "Content-Type",
